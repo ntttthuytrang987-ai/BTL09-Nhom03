@@ -76,8 +76,8 @@ except ImportError:
 # ==============================================================================
 
 try:
-    from dijkstra_heap import dijkstra_heap, tim_benh_vien_nhanh_nhat
-    # Tự động import file dijkstra_heap.py nếu đặt chung thư mục
+    from graph_data import NODES, EDGES, danh_sach_benh_vien, build_adjacency
+    danh_sach_benh_vien = danh_sach_benh_vien()
 except ImportError:
     def dijkstra_heap(adj, start, end=None):
         n = len(adj)
