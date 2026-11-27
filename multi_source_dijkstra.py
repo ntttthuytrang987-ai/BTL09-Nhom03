@@ -60,7 +60,7 @@ except ImportError:
         (15, 26, 1.7, 5, False), (5, 4, 3.3, 10, False),
     ]
 
-    HOSPITALS = [0, 1, 2, 3]
+    danh_sach_benh_vien = [0, 1, 2, 3]
 
     def build_adjacency():
         adj = [[] for _ in NODES]
@@ -189,11 +189,11 @@ def main():
     adj = build_adjacency()
     so_cung = sum(len(ds) for ds in adj)
     print(
-        f"Đồ thị hệ thống: {len(NODES)} đỉnh, {len(EDGES)} cạnh ({so_cung} cung có hướng), {len(HOSPITALS)} bệnh viện")
+        f"Đồ thị hệ thống: {len(NODES)} đỉnh, {len(EDGES)} cạnh ({so_cung} cung có hướng), {len(danh_sach_benh_vien)} bệnh viện")
     print("=" * 95)
 
     # Chạy Multi-source Dijkstra ĐÚNG 1 LẦN cho toàn bản đồ
-    dist_ms, parent_ms, origin_ms = multi_source_dijkstra(adj, HOSPITALS)
+    dist_ms, parent_ms, origin_ms = multi_source_dijkstra(adj, danh_sach_benh_vien)
 
     # 1. Kiểm thử 4 điểm "bẫy khoảng cách"
     bay_khoang_cach = [
@@ -206,7 +206,7 @@ def main():
     print("1. ĐỐI CHIẾU KẾT QUẢ TẠI 4 ĐIỂM 'BẪY KHOẢNG CÁCH':")
     for node_id, bv_gan_nhat_km in bay_khoang_cach:
         # Cách 1: Chạy lặp K=4 lần từ từng bệnh viện
-        kq_single = tim_benh_vien_nhanh_nhat(adj, HOSPITALS, node_id)
+        kq_single = tim_benh_vien_nhanh_nhat(adj, danh_sach_benh_vien, node_id)
 
         # Cách 2: Tra cứu từ 1 lần chạy Multi-source Dijkstra
         bv_ms, time_ms, path_ms = truy_vet_tu_multi_source(
@@ -227,9 +227,9 @@ def main():
     # 2. Kiểm thử toàn bộ 24 địa điểm tai nạn (đỉnh 4 -> 27)
     print("\n" + "=" * 95)
     print("2. KIỂM TRA CHÉO TOÀN BỘ 24 ĐỊA ĐIỂM TAI NẠN (ĐỈNH 4 -> 27):")
-    dem_theo_bv = {h: 0 for h in HOSPITALS}
+    dem_theo_bv = {h: 0 for h in danh_sach_benh_vien}
     for acc_node in range(4, len(NODES)):
-        kq_single = tim_benh_vien_nhanh_nhat(adj, HOSPITALS, acc_node)
+        kq_single = tim_benh_vien_nhanh_nhat(adj, danh_sach_benh_vien, acc_node)
         bv_ms, time_ms, path_ms = truy_vet_tu_multi_source(
             dist_ms, parent_ms, origin_ms, acc_node)
         assert kq_single["best_hospital"] == bv_ms
@@ -238,7 +238,7 @@ def main():
         dem_theo_bv[bv_ms] += 1
 
     print("  -> Tất cả 24/24 địa điểm đều khớp tuyệt đối giữa 2 thuật toán!")
-    for h in HOSPITALS:
+    for h in danh_sach_benh_vien:
         print(
             f"  -> [{h}] {NODES[h][0]}: nhanh nhất cho {dem_theo_bv[h]} địa điểm")
 
