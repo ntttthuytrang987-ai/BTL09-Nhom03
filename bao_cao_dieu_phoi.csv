@@ -1,0 +1,8 @@
+﻿BÁO CÁO KẾT QUẢ ĐIỀU PHỐI XE CỨU THƯƠNG
+Thời gian truy vấn:,2026-11-27 20:57:29,Hiện trường tai nạn:,[5] Chợ Trung tâm
+
+STT,Mã BV,Tên bệnh viện,Thời gian dự kiến (phút),Số chặng đi qua,Lộ trình chi tiết,Đánh giá
+1,0,BV Đa khoa Trung tâm,8,1,[0] BV Đa khoa Trung tâm -> [5] Chợ Trung tâm,TỐI ƯU NHẤT (ĐƯỢC CHỌN)
+2,2,BV Quốc tế Tây,13,2,[2] BV Quốc tế Tây -> [19] Trường THPT Nguyễn Trãi -> [5] Chợ Trung tâm,Dự phòng
+3,3,BV Cấp cứu Bắc,25,4,[3] BV Cấp cứu Bắc -> [13] Công viên Trung tâm -> [12] Ngã tư Công viên -> [4] Ngã tư Trung tâm -> [5] Chợ Trung tâm,Dự phòng
+4,1,BV Nhân dân Đông,28,5,[1] BV Nhân dân Đông -> [9] Nút giao Đông -> [25] Ngã tư Phố Cổ -> [12] Ngã tư Công viên -> [4] Ngã tư Trung tâm -> [5] Chợ Trung tâm,Dự phòng
