@@ -7,7 +7,7 @@ import heapq
 # ==============================================================================
 
 try:
-    from graph_data import NODES, EDGES, HOSPITALS, build_adjacency
+    from graph_data import NODES, EDGES, danh_sach_benh_vien, build_adjacency
 except ImportError:
     NODES = [
         ("BV Đa khoa Trung tâm", "BV", 5.0, 4.0),       # 0
