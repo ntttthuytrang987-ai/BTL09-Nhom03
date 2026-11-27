@@ -2,42 +2,10 @@ import csv
 import random
 import time
 from dijkstra_heap import dijkstra_heap
-
-# ==============================================================================
-# 1. HAI PHIÊN BẢN CÀI ĐẶT DIJKSTRA (Dùng chung dữ liệu đồ thị danh sách kề)
-# ==============================================================================
-
-def dijkstra_array(graph, start):
-    """Cài đặt thuật toán Dijkstra sử dụng mảng tuyến tính - Độ phức tạp O(V^2)."""
-    n = len(graph)
-    dist = [float('inf')] * n
-    prev = [-1] * n
-    visited = [False] * n
-    dist[start] = 0
-
-    for _ in range(n):
-        u = -1
-        min_d = float('inf')
-        for i in range(n):
-            if not visited[i] and dist[i] < min_d:
-                min_d = dist[i]
-                u = i
-
-        if u == -1:
-            break
-
-        visited[u] = True
-        for v, weight in graph[u]:
-            if not visited[v]:
-                new_dist = dist[u] + weight
-                if new_dist < dist[v]:
-                    dist[v] = new_dist
-                    prev[v] = u
-
-    return dist, prev
+from dijkstra_mang import dijkstra_mang
 
 
-
+        
 # ==============================================================================
 # 2. HÀM SINH ĐỒ THỊ NGẪU NHIÊN THEO ĐÚNG SỐ ĐỈNH (V) VÀ SỐ CẠNH (E)
 # ==============================================================================
@@ -96,7 +64,7 @@ def run_benchmark(test_cases=((28, 50), (1000, 4000), (2000, 8000), (5000, 20000
 
             # Đo thời gian Dijkstra Mảng tuyến tính
             t0 = time.perf_counter()
-            dist_arr, _ = dijkstra_array(graph, start_node)
+            dist_arr, _ = dijkstra_mang(graph, start_node)
             t1 = time.perf_counter()
             array_times.append((t1 - t0) * 1000.0)
 
