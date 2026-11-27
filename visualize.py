@@ -87,7 +87,7 @@ def plot_ambulance_route(nodes, edges, hospitals, best_hospital, best_path, acci
                    label=f'Hiện trường tai nạn: [{accident_node}] {acc_name}',
                    markerfacecolor='#FF3B30', markeredgecolor='black', markersize=11),
         plt.Line2D([0], [0], color='#FF2D55', lw=3.5, label='Lộ trình tối ưu'),
-        plt.Line2D([0], [0], color='#555555', lw=1.6, linestyle='-', label='Đường một chiều (→)')
+        plt.Line2D([0], [0], color='#555555', lw=1.6, linestyle='-', marker='>', markersize=7, label='Đường một chiều (→)')
     ]
     plt.legend(handles=legend_elements, loc="upper left", fontsize=9, framealpha=0.92)
     plt.title(f"MÔ PHỎNG ĐIỀU PHỐI CẤP CỨU ĐẾN [{accident_node}] {acc_name.upper()}",
